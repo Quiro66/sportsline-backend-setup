@@ -1,83 +1,221 @@
-# 🏗️ Configuración inicial del backend de SportsLine.
-Proyecto base con Node.js, TypeScript y PostgreSQL, estructurado con Sequelize y Docker, siguiendo buenas prácticas de arquitectura (DTO, DAO, modularización) y estrategia Gitflow.
+# 🏗️ SportsLine Backend
 
-## 🔹 Incluye:
+Proyecto backend para SportsLine construido con **Node.js**, **TypeScript**, **Express** y **PostgreSQL**, usando **Sequelize** como ORM. Estructurado con buenas prácticas de arquitectura (DTO, DAO, modularización) y listo para despliegue con Docker.
 
-- Setup de TypeScript + Express
+## 📋 Características
 
-- Configuración de Sequelize + PostgreSQL
+- ✅ TypeScript + Express
+- ✅ PostgreSQL + Sequelize ORM
+- ✅ Autenticación JWT (preparado)
+- ✅ Validación de datos con express-validator
+- ✅ Arquitectura modular (Controllers, Services, DAOs, DTOs)
+- ✅ Docker + Docker Compose
+- ✅ Hot-reload con Nodemon
+- ✅ ESLint + Prettier (configurado)
 
-- Seeds iniciales (Usuario admin y productos de ejemplo)
+## 🚀 Requisitos Previos
 
-- Estructura modular (models, controllers, routes, middlewares)
+Antes de inicializar el proyecto, asegúrate de tener instalado:
 
-- Configuración Docker + Docker Compose
+- **Node.js** >= 18.0.0
+- **pnpm** >= 8.0.0 (recomendado) o npm
+- **PostgreSQL** >= 12 (local o Docker)
+- **Docker** (opcional, para base de datos containerizada)
 
-- Estrategia Gitflow con ramas main, develop y feature
+### Instalar pnpm (si no lo tienes)
 
-# SportsLine Backend Project
-
-## Overview
-The SportsLine backend project is a Node.js application built with TypeScript and connected to a PostgreSQL database using Sequelize. This project serves as the foundation for managing users, clients, and products, with a focus on modularity and scalability.
-
-## Features
-- User authentication with JWT
-- Role-based access control
-- CRUD operations for clients and products
-- Data validation and error handling
-- Docker support for easy deployment
-
-## Installation
-
-### Prerequisites
-- Node.js (version 14 or higher)
-- PostgreSQL (version 12 or higher)
-- Docker (optional, for containerization)
-
-### Steps
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/sportsline-backend.git
-   cd sportsline-backend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Set up environment variables:
-   - Create a `.env` file in the root directory and configure your database connection settings.
-
-4. Run database migrations and seed data:
-   ```bash
-   npm run migrate
-   npm run seed
-   ```
-
-5. Start the application:
-   ```bash
-   npm run start
-   ```
-
-### Docker
-To run the application using Docker, execute the following command:
 ```bash
-docker-compose up
+npm install -g pnpm
 ```
 
-## Usage
-- The API is accessible at `http://localhost:3000`.
-- Use tools like Postman or curl to interact with the API endpoints.
+## 📦 Instalación y Configuración
 
-## Testing
-Run unit tests using:
+### 1. Clonar el repositorio
+
 ```bash
-npm run test
+git clone <url-del-repositorio>
+cd sportsline-backend-setup
 ```
 
-## Contributing
-Contributions are welcome! Please open an issue or submit a pull request for any enhancements or bug fixes.
+### 2. Instalar dependencias
 
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
+```bash
+pnpm install
+```
+
+### 3. Configurar variables de entorno
+
+Copia el archivo de ejemplo y configura tus credenciales:
+
+```bash
+cp .env.example .env
+```
+
+Edita el archivo `.env` con tus datos:
+
+```env
+NODE_ENV=development
+PORT=3000
+
+# Database Configuration
+DB_NAME=sportsline
+DB_USER=tu_usuario_postgres
+DB_PASSWORD=tu_contraseña_postgres
+DB_HOST=localhost
+DB_PORT=5432
+```
+
+### 4. Configurar la base de datos
+
+#### Opción A: Usar PostgreSQL local
+
+1. Asegúrate de que PostgreSQL esté corriendo:
+   ```bash
+   sudo service postgresql status
+   ```
+
+2. Crea la base de datos:
+   ```bash
+   psql -U postgres
+   CREATE DATABASE sportsline;
+   \q
+   ```
+
+3. Descomenta la línea de conexión en `src/app.ts`:
+   ```typescript
+   // Línea 13-14
+   connectToDatabase();
+   ```
+
+#### Opción B: Usar Docker Compose
+
+```bash
+sudo docker compose up -d db
+```
+
+Esto levantará un contenedor de PostgreSQL con las credenciales por defecto:
+- Usuario: `user`
+- Contraseña: `password`
+- Base de datos: `sportsline`
+- Puerto: `5432`
+
+**Nota:** Si el puerto 5432 ya está en uso, edita `docker-compose.yml` y cambia el mapeo de puertos (ej: `5433:5432`).
+
+## 🏃 Ejecutar el proyecto
+
+### Modo desarrollo (con hot-reload)
+
+```bash
+pnpm run dev
+```
+
+El servidor estará disponible en: `http://localhost:3000`
+
+### Modo producción
+
+1. Compila el proyecto:
+   ```bash
+   pnpm run build
+   ```
+
+2. Ejecuta la versión compilada:
+   ```bash
+   pnpm start
+   ```
+
+## 🐳 Docker (Aplicación completa)
+
+Para ejecutar tanto la aplicación como la base de datos en contenedores:
+
+```bash
+sudo docker compose up -d
+```
+
+Para detener los contenedores:
+
+```bash
+sudo docker compose down
+```
+
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── config/          # Configuración (database, etc.)
+├── controllers/     # Controladores de rutas
+├── dao/            # Data Access Objects
+├── dto/            # Data Transfer Objects
+├── middlewares/    # Middlewares personalizados
+├── models/         # Modelos de Sequelize
+├── routes/         # Definición de rutas
+├── seeds/          # Datos iniciales
+├── services/       # Lógica de negocio
+└── app.ts          # Punto de entrada
+```
+
+## 🔌 Endpoints Disponibles
+
+La API está disponible en `http://localhost:3000/api`
+
+### Autenticación
+- `POST /api/auth/register` - Registro de usuarios
+- `POST /api/auth/login` - Inicio de sesión
+
+### Usuarios
+- `GET /api/users` - Listar usuarios
+- `GET /api/users/:id` - Obtener usuario
+- `POST /api/users` - Crear usuario
+- `PUT /api/users/:id` - Actualizar usuario
+- `DELETE /api/users/:id` - Eliminar usuario
+
+### Clientes
+- `GET /api/clients` - Listar clientes
+- `GET /api/clients/:id` - Obtener cliente
+- `POST /api/clients` - Crear cliente
+- `PUT /api/clients/:id` - Actualizar cliente
+- `DELETE /api/clients/:id` - Eliminar cliente
+
+### Productos
+- `GET /api/products` - Listar productos
+- `GET /api/products/:id` - Obtener producto
+- `POST /api/products` - Crear producto
+- `PUT /api/products/:id` - Actualizar producto
+- `DELETE /api/products/:id` - Eliminar producto
+
+## 🧪 Testing
+
+```bash
+pnpm run test
+```
+
+## 🛠️ Scripts Disponibles
+
+```bash
+pnpm run dev      # Ejecutar en modo desarrollo
+pnpm run build    # Compilar TypeScript
+pnpm start        # Ejecutar versión compilada
+pnpm run lint     # Ejecutar ESLint
+pnpm run format   # Formatear código con Prettier
+```
+
+## 📝 Notas Importantes
+
+1. **Base de datos:** Asegúrate de que PostgreSQL esté corriendo antes de iniciar el servidor.
+
+2. **Primer inicio:** La primera vez que ejecutes el proyecto, la base de datos se sincronizará automáticamente con los modelos de Sequelize.
+
+3. **Hot-reload:** Los cambios en el código se recargarán automáticamente en modo desarrollo.
+
+4. **TypeScript:** El proyecto usa TypeScript estricto. Los errores de tipo deben resolverse antes de compilar.
+
+## 🤝 Contribuir
+
+1. Crea un fork del proyecto
+2. Crea una rama feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -m 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT.
