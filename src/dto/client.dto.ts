@@ -1,0 +1,11 @@
+export interface CreateClientDto {
+    name: string;
+    email: string;
+    phone: string;
+}
+
+export interface UpdateClientDto {
+    name?: string;
+    email?: string;
+    phone?: string;
+}
