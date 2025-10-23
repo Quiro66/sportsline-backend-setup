@@ -1,6 +1,8 @@
+import { Request, Response } from 'express';
+
 export class ClientController {
     // Method to create a new client
-    async createClient(req, res) {
+    async createClient(req: Request, res: Response) {
         try {
             // Logic to create a client
             res.status(201).json({ message: "Client created successfully" });
@@ -10,7 +12,7 @@ export class ClientController {
     }
 
     // Method to get all clients
-    async getAllClients(req, res) {
+    async getAllClients(req: Request, res: Response) {
         try {
             // Logic to retrieve all clients
             res.status(200).json({ message: "Clients retrieved successfully" });
@@ -20,7 +22,7 @@ export class ClientController {
     }
 
     // Method to get a client by ID
-    async getClientById(req, res) {
+    async getClientById(req: Request, res: Response) {
         try {
             const { id } = req.params;
             // Logic to retrieve a client by ID
@@ -31,7 +33,7 @@ export class ClientController {
     }
 
     // Method to update a client
-    async updateClient(req, res) {
+    async updateClient(req: Request, res: Response) {
         try {
             const { id } = req.params;
             // Logic to update a client
@@ -42,7 +44,7 @@ export class ClientController {
     }
 
     // Method to delete a client
-    async deleteClient(req, res) {
+    async deleteClient(req: Request, res: Response) {
         try {
             const { id } = req.params;
             // Logic to delete a client

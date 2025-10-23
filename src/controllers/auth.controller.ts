@@ -1,5 +1,12 @@
+import { Request, Response } from 'express';
+import { AuthService } from '../services/auth.service';
+
 export class AuthController {
-    constructor(private authService: AuthService) {}
+    private authService: AuthService;
+
+    constructor() {
+        this.authService = new AuthService();
+    }
 
     async register(req: Request, res: Response) {
         try {
@@ -7,7 +14,8 @@ export class AuthController {
             const newUser = await this.authService.register(userData);
             res.status(201).json(newUser);
         } catch (error) {
-            res.status(400).json({ message: error.message });
+            const message = error instanceof Error ? error.message : 'Registration failed';
+            res.status(400).json({ message });
         }
     }
 
@@ -17,7 +25,8 @@ export class AuthController {
             const token = await this.authService.login(email, password);
             res.status(200).json({ token });
         } catch (error) {
-            res.status(401).json({ message: error.message });
+            const message = error instanceof Error ? error.message : 'Login failed';
+            res.status(401).json({ message });
         }
     }
 
@@ -27,7 +36,8 @@ export class AuthController {
             const newToken = await this.authService.refreshToken(token);
             res.status(200).json({ token: newToken });
         } catch (error) {
-            res.status(401).json({ message: error.message });
+            const message = error instanceof Error ? error.message : 'Token refresh failed';
+            res.status(401).json({ message });
         }
     }
 }

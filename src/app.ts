@@ -1,16 +1,16 @@
 import express from 'express';
-import { json } from 'body-parser';
-import { connectToDatabase } from './config/database';
 import routes from './routes/index';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(json());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Connect to the database
-connectToDatabase();
+// NOTA: Configura tu archivo .env con las credenciales correctas antes de descomentar
+// connectToDatabase();
 
 // Routes
 app.use('/api', routes);

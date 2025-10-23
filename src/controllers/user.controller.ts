@@ -1,6 +1,8 @@
+import { Request, Response } from 'express';
+
 export class UserController {
     // Method to get all users
-    async getAllUsers(req, res) {
+    async getAllUsers(req: Request, res: Response) {
         try {
             // Logic to retrieve all users
             res.status(200).json({ message: "Retrieved all users" });
@@ -10,7 +12,7 @@ export class UserController {
     }
 
     // Method to get a user by ID
-    async getUserById(req, res) {
+    async getUserById(req: Request, res: Response) {
         const { id } = req.params;
         try {
             // Logic to retrieve a user by ID
@@ -21,7 +23,7 @@ export class UserController {
     }
 
     // Method to create a new user
-    async createUser(req, res) {
+    async createUser(req: Request, res: Response) {
         const userData = req.body;
         try {
             // Logic to create a new user
@@ -32,7 +34,7 @@ export class UserController {
     }
 
     // Method to update a user
-    async updateUser(req, res) {
+    async updateUser(req: Request, res: Response) {
         const { id } = req.params;
         const userData = req.body;
         try {
@@ -44,7 +46,7 @@ export class UserController {
     }
 
     // Method to delete a user
-    async deleteUser(req, res) {
+    async deleteUser(req: Request, res: Response) {
         const { id } = req.params;
         try {
             // Logic to delete a user

@@ -24,6 +24,12 @@ export class AuthService {
         return { token };
     }
 
+    refreshToken(token: string) {
+        // Logic to refresh JWT token
+        // Verify the old token and generate a new one
+        return 'new-generated-jwt-token'; // Placeholder for actual token refresh logic
+    }
+
     private generateToken(user: any) {
         // Logic to generate JWT token
         return 'generated-jwt-token'; // Placeholder for actual token generation logic

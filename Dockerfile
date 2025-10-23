@@ -1,22 +1,25 @@
-FROM node:14
+FROM node:20-alpine
 
 # Set the working directory
 WORKDIR /usr/src/app
 
-# Copy package.json and package-lock.json
-COPY package*.json ./
+# Install pnpm
+RUN npm install -g pnpm
+
+# Copy package.json and pnpm-lock.yaml
+COPY package*.json pnpm-lock.yaml* ./
 
 # Install dependencies
-RUN npm install
+RUN pnpm install
 
 # Copy the rest of the application code
 COPY . .
 
 # Build the TypeScript code
-RUN npm run build
+RUN pnpm run build
 
 # Expose the application port
 EXPOSE 3000
 
 # Command to run the application
-CMD ["npm", "start"]
+CMD ["pnpm", "start"]

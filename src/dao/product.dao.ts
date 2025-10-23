@@ -1,21 +1,21 @@
 export class ProductDAO {
     // Method to create a new product
-    async createProduct(productData) {
+    async createProduct(productData: any) {
         // Implementation for creating a product in the database
     }
 
     // Method to get a product by ID
-    async getProductById(productId) {
+    async getProductById(productId: number) {
         // Implementation for retrieving a product by ID from the database
     }
 
     // Method to update a product
-    async updateProduct(productId, productData) {
+    async updateProduct(productId: number, productData: any) {
         // Implementation for updating a product in the database
     }
 
     // Method to delete a product
-    async deleteProduct(productId) {
+    async deleteProduct(productId: number) {
         // Implementation for deleting a product from the database
     }
 
